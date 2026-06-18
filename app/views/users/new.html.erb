@@ -1,0 +1,10 @@
+<div class="back-link">
+  <%= link_to "← Back to Users", users_path %>
+</div>
+
+<div class="form-container">
+  <h1>New User</h1>
+  <p class="subtitle">Create a new author profile</p>
+
+  <%= render "form", user: @user %>
+</div>

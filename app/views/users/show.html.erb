@@ -1,0 +1,42 @@
+<div class="back-link">
+  <%= link_to "← Back to Users", users_path %>
+</div>
+
+<% if notice.present? %>
+  <div class="alert alert-success"><%= notice %></div>
+<% end %>
+
+<div class="profile-container">
+  <%= render @user %>
+
+  <div class="profile-actions">
+    <%= link_to "Edit Profile", edit_user_path(@user), class: "btn btn-primary" %>
+    <%= button_to "Delete User", @user, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+  </div>
+  
+  <hr class="separator" />
+
+  <div class="user-posts-section">
+    <h2>Posts by <%= @user.name %></h2>
+    <% if @user.posts.any? %>
+      <div class="posts-list">
+        <% @user.posts.each do |post| %>
+          <div class="post-item-card">
+            <h4><%= link_to post.title, post %></h4>
+            <p class="post-excerpt"><%= truncate(post.content, length: 150) %></p>
+            <div class="post-meta-tags">
+              <span class="meta-tag">Created <%= time_ago_in_words(post.created_at) %> ago</span>
+              <% if post.editors.any? %>
+                <span class="meta-tag">Editors: <%= post.editors.map(&:name).join(", ") %></span>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <p>This user hasn't published any posts yet.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div id="<%= dom_id user %>" class="detail-card">
+  <div class="card-header">
+    <h3><%= user.name %></h3>
+    <span class="badge badge-user">User</span>
+  </div>
+  
+  <div class="card-body">
+    <div class="info-row">
+      <span class="info-label">Email:</span>
+      <span class="info-value"><%= user.email %></span>
+    </div>
+    
+    <div class="info-row">
+      <span class="info-label">Date of Birth:</span>
+      <span class="info-value"><%= user.dob %></span>
+    </div>
+    
+    <div class="info-row">
+      <span class="info-label">Phone:</span>
+      <span class="info-value"><%= user.phone_number %></span>
+    </div>
+    
+    <div class="info-row">
+      <span class="info-label">Address:</span>
+      <span class="info-value"><%= user.address %></span>
+    </div>
+  </div>
+</div>

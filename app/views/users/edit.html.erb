@@ -1,0 +1,10 @@
+<div class="back-link">
+  <%= link_to "← Back to Profile", @user %>
+</div>
+
+<div class="form-container">
+  <h1>Edit User</h1>
+  <p class="subtitle">Update user account information</p>
+
+  <%= render "form", user: @user %>
+</div>
