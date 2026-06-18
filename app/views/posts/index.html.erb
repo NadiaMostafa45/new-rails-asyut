@@ -1,0 +1,52 @@
+<div class="container-header">
+  <div>
+    <h1>Blog Posts</h1>
+    <p class="subtitle">Read updates and articles from our creators</p>
+  </div>
+  <%= link_to "New Post", new_post_path, class: "btn btn-primary" %>
+</div>
+
+<% if notice.present? %>
+  <div class="alert alert-success"><%= notice %></div>
+<% end %>
+
+<div class="posts-grid">
+  <% @posts.each do |post| %>
+    <div class="item-card post-card">
+      <div class="card-header">
+        <h3><%= post.title %></h3>
+      </div>
+      <div class="card-body">
+        <p class="post-excerpt"><%= truncate(post.content, length: 180) %></p>
+        
+        <div class="post-metadata">
+          <div class="meta-row">
+            <span class="meta-lbl">Creator:</span>
+            <span class="meta-val">
+              <% if post.creator.present? %>
+                <%= link_to post.creator.name, post.creator %>
+              <% else %>
+                Unknown
+              <% end %>
+            </span>
+          </div>
+          
+          <div class="meta-row">
+            <span class="meta-lbl">Editors:</span>
+            <span class="meta-val">
+              <% if post.editors.any? %>
+                <%= post.editors.map(&:name).join(", ") %>
+              <% else %>
+                <span class="muted">None</span>
+              <% end %>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <%= link_to "Read Full Post", post, class: "btn btn-secondary" %>
+        <%= link_to "Edit", edit_post_path(post), class: "btn btn-outline" %>
+      </div>
+    </div>
+  <% end %>
+</div>

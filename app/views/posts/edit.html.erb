@@ -1,0 +1,10 @@
+<div class="back-link">
+  <%= link_to "← Back to Post", @post %>
+</div>
+
+<div class="form-container">
+  <h1>Edit Post</h1>
+  <p class="subtitle">Modify post content or manage assigned editors</p>
+
+  <%= render "form", post: @post %>
+</div>

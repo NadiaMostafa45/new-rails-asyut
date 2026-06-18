@@ -1,0 +1,45 @@
+<%= form_with(model: post) do |form| %>
+  <% if post.errors.any? %>
+    <div class="alert alert-error">
+      <h2><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
+      <ul>
+        <% post.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :title, style: "display: block;" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :content, style: "display: block;" %>
+    <%= form.text_area :content, rows: 6, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :creator_id, "Creator (User 1:M Post)", style: "display: block;" %>
+    <%= form.collection_select :creator_id, @users || [], :id, :name, { prompt: "Select Creator" }, { class: "form-control" } %>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label-header">Assign Editors (Post M:M Editor)</label>
+    <div class="checkbox-grid">
+      <% (@editors || []).each do |editor| %>
+        <div class="checkbox-item">
+          <%= check_box_tag "post[editor_ids][]", editor.id, post.editor_ids.include?(editor.id), id: dom_id(editor), class: "custom-checkbox" %>
+          <%= label_tag dom_id(editor), editor.name, class: "checkbox-label" %>
+        </div>
+      <% end %>
+      <!-- Hidden field to handle empty selection -->
+      <%= hidden_field_tag "post[editor_ids][]", "" %>
+    </div>
+  </div>
+
+  <div style="margin-top: 25px;">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

@@ -1,0 +1,10 @@
+<div class="back-link">
+  <%= link_to "← Back to Posts", posts_path %>
+</div>
+
+<div class="form-container">
+  <h1>New Post</h1>
+  <p class="subtitle">Publish a new article by selecting a creator and adding editors</p>
+
+  <%= render "form", post: @post %>
+</div>

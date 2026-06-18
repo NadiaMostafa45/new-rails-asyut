@@ -1,0 +1,36 @@
+<div id="<%= dom_id post %>" class="detail-card">
+  <div class="card-header">
+    <h3><%= post.title %></h3>
+    <span class="badge badge-post">Post</span>
+  </div>
+  
+  <div class="card-body">
+    <div class="post-content-body">
+      <%= simple_format(post.content) %>
+    </div>
+    
+    <hr class="separator-light" />
+    
+    <div class="info-row">
+      <span class="info-label">Created By (Creator):</span>
+      <span class="info-value">
+        <% if post.creator.present? %>
+          <%= link_to post.creator.name, post.creator %>
+        <% else %>
+          <span class="muted">Unknown</span>
+        <% end %>
+      </span>
+    </div>
+    
+    <div class="info-row">
+      <span class="info-label">Editors (M:M):</span>
+      <span class="info-value">
+        <% if post.editors.any? %>
+          <%= post.editors.map(&:name).join(", ") %>
+        <% else %>
+          <span class="muted">No editors assigned</span>
+        <% end %>
+      </span>
+    </div>
+  </div>
+</div>
